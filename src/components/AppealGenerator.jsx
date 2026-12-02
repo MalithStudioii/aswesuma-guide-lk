@@ -6,13 +6,159 @@ import { DISTRICTS, APPEAL_REASONS } from "@/lib/constants";
 import { useLanguage } from "@/lib/LanguageContext";
 import ShareBar from "./ShareBar";
 
+function FormalLetterContent({ form, todayFormatted, letterBody, isPrintSheet = false }) {
+  const baseStyle = {
+    backgroundColor: "#ffffff",
+    color: "#111827",
+    fontFamily: "'Noto Sans Sinhala', var(--font-sinhala), sans-serif",
+    letterSpacing: "normal",
+    wordBreak: "keep-all",
+    overflowWrap: "break-word",
+    lineHeight: "1.75",
+    fontSize: "13.5px",
+    boxSizing: "border-box",
+    ...(isPrintSheet
+      ? {
+          width: "794px",
+          minHeight: "1123px",
+          padding: "56px 64px",
+          display: "flex",
+          flexDirection: "column",
+          justifyContent: "space-between",
+        }
+      : {
+          width: "100%",
+          maxWidth: "794px",
+          padding: "32px 36px",
+          margin: "0 auto",
+          boxShadow: "0 1px 4px rgba(0,0,0,0.08)",
+        }),
+  };
+
+  return (
+    <div style={baseStyle}>
+      <div>
+        {/* Sender Block */}
+        <div style={{ marginBottom: "22px", textAlign: "left" }}>
+          <div style={{ fontWeight: 700, color: "#111827" }}>
+            {form.fullName.trim() || "................................................."}
+          </div>
+          <div style={{ whiteSpace: "pre-line", color: "#1f2937" }}>
+            {form.address.trim() ||
+              ".................................................\n................................................."}
+          </div>
+          {form.nicNumber.trim() && (
+            <div style={{ color: "#1f2937" }}>
+              ජා.හැ.අංකය: {form.nicNumber.trim()}
+            </div>
+          )}
+          {form.phoneNumber.trim() && (
+            <div style={{ color: "#1f2937" }}>
+              දුරකථන අංකය: {form.phoneNumber.trim()}
+            </div>
+          )}
+          <div style={{ color: "#1f2937", marginTop: "4px" }}>
+            දිනය: {todayFormatted}
+          </div>
+        </div>
+
+        {/* Recipient Block */}
+        <div style={{ marginBottom: "22px", color: "#111827" }}>
+          <div>ප්‍රාදේශීය ලේකම්තුමා,</div>
+          <div>
+            ප්‍රාදේශීය ලේකම් කාර්යාලය,{" "}
+            <span style={{ fontWeight: 600 }}>
+              {form.divisionalSec.trim() || "........................"}
+            </span>
+            ,
+          </div>
+          <div>
+            <span style={{ fontWeight: 600 }}>{form.district}</span> දිස්ත්‍රික්කය.
+          </div>
+          <div style={{ marginTop: "6px", color: "#374151", fontStyle: "italic" }}>
+            (ග්‍රාම නිලධාරී වසම:{" "}
+            <span style={{ fontWeight: 600 }}>
+              {form.gnDivision.trim() || "........................"}
+            </span>
+            {" | "}ගෘහ ඒකක අංකය:{" "}
+            <span style={{ fontWeight: 600 }}>
+              {form.hhNumber.trim() || "........................"}
+            </span>
+            )
+          </div>
+        </div>
+
+        {/* Salutation & Subject Heading */}
+        <div style={{ marginBottom: "14px", color: "#111827" }}>
+          මහත්මයාණෙනි / මහත්මියණි,
+        </div>
+
+        <div
+          style={{
+            fontWeight: 700,
+            textDecoration: "underline",
+            marginTop: "8px",
+            marginBottom: "18px",
+            color: "#111827",
+          }}
+        >
+          අස්වැසුම සුබසාධන ප්‍රතිලාභ වැඩසටහන සඳහා අභියාචනයක් ඉදිරිපත් කිරීම
+        </div>
+
+        {/* Body Paragraphs */}
+        <p style={{ marginBottom: "14px", textAlign: "justify", color: "#111827" }}>
+          {letterBody}
+        </p>
+
+        <p style={{ marginBottom: "18px", textAlign: "justify", color: "#111827" }}>
+          එබැවින්, අපගේ ගෘහ ඒකකයේ සැබෑ ආර්ථික හා සමාජීය තත්ත්වය පිළිබඳව නැවත සමාලෝචනයක් සිදු කර, අස්වැසුම සුබසාධන ප්‍රතිලාභ ලබා ගැනීම සඳහා සුදුසු කාණ්ඩයකට අපව ඇතුළත් කර දෙන මෙන් ඉතා කාරුණිකව ඉල්ලා සිටිමි. මේ සඳහා අවශ්‍ය සියලුම සත්‍ය තොරතුරු හා ලියකියවිලි ඉදිරිපත් කිරීමට මම සූදානම්ව සිටිමි.
+        </p>
+
+        {/* Signature Block */}
+        <div style={{ marginTop: "26px", color: "#111827" }}>
+          <div>ස්තුතියි,</div>
+          <div style={{ marginTop: "2px" }}>මෙයට විශ්වාසී,</div>
+          <div style={{ marginTop: "32px" }}>
+            ....................................................
+          </div>
+          <div style={{ fontWeight: 700 }}>
+            {form.fullName.trim() || "(අයදුම්කරුගේ සම්පූර්ණ නම)"}
+          </div>
+          <div style={{ color: "#1f2937" }}>
+            ජා.හැ.අංකය: {form.nicNumber.trim() || "........................"}
+          </div>
+          <div style={{ color: "#1f2937" }}>
+            දුරකථන අංකය: {form.phoneNumber.trim() || "........................"}
+          </div>
+        </div>
+      </div>
+
+      {/* Subtle Footer Note */}
+      <div
+        style={{
+          marginTop: "28px",
+          paddingTop: "10px",
+          borderTop: "1px solid #e5e7eb",
+          fontSize: "10.5px",
+          color: "#6b7280",
+          textAlign: "center",
+        }}
+      >
+        Aswesuma Guide LK (NexiaProLanka) මගින් සකසන ලදී — මුද්‍රණය කර අත්සන් තබා ප්‍රාදේශීය ලේකම් කාර්යාලයට භාර දෙන්න.
+      </div>
+    </div>
+  );
+}
+
 export default function AppealGenerator() {
   const { t } = useLanguage();
-  const letterRef = useRef(null);
+  const printRef = useRef(null);
 
   const [form, setForm] = useState({
     fullName: "",
     address: "",
+    nicNumber: "",
+    phoneNumber: "",
     district: DISTRICTS[0].si,
     divisionalSec: "",
     gnDivision: "",
@@ -22,17 +168,15 @@ export default function AppealGenerator() {
   });
 
   const [isGenerating, setIsGenerating] = useState(false);
-  const [todayFormatted, setTodayFormatted] = useState(".... / .. / ..");
+  const [todayFormatted, setTodayFormatted] = useState("YYYY-MM-DD");
 
   useEffect(() => {
     const id = requestAnimationFrame(() => {
-      setTodayFormatted(
-        new Date().toLocaleDateString("si-LK", {
-          year: "numeric",
-          month: "2-digit",
-          day: "2-digit",
-        })
-      );
+      const now = new Date();
+      const yyyy = now.getFullYear();
+      const mm = String(now.getMonth() + 1).padStart(2, "0");
+      const dd = String(now.getDate()).padStart(2, "0");
+      setTodayFormatted(`${yyyy}-${mm}-${dd}`);
     });
     return () => cancelAnimationFrame(id);
   }, []);
@@ -51,19 +195,25 @@ export default function AppealGenerator() {
   };
 
   const handleDownloadPDF = async () => {
-    if (!letterRef.current) return;
+    if (!printRef.current) return;
     setIsGenerating(true);
 
     try {
+      if (typeof document !== "undefined" && document.fonts?.ready) {
+        await document.fonts.ready;
+      }
+
       const [{ default: html2canvas }, { jsPDF }] = await Promise.all([
         import("html2canvas"),
         import("jspdf"),
       ]);
 
-      const canvas = await html2canvas(letterRef.current, {
+      const canvas = await html2canvas(printRef.current, {
         scale: 2,
         useCORS: true,
         backgroundColor: "#ffffff",
+        width: 794,
+        windowWidth: 794,
         logging: false,
       });
 
@@ -74,10 +224,21 @@ export default function AppealGenerator() {
         format: "a4",
       });
 
-      const pdfWidth = pdf.internal.pageSize.getWidth();
-      const pdfHeight = (canvas.height * pdfWidth) / canvas.width;
+      const pageWidth = pdf.internal.pageSize.getWidth(); // 210mm
+      const pageHeight = pdf.internal.pageSize.getHeight(); // 297mm
 
-      pdf.addImage(imgData, "PNG", 0, 0, pdfWidth, pdfHeight);
+      let renderWidth = pageWidth;
+      let renderHeight = (canvas.height * pageWidth) / canvas.width;
+
+      // Guarantee strict single-A4-page fit without bottom cutoff
+      if (renderHeight > pageHeight) {
+        const ratio = pageHeight / renderHeight;
+        renderHeight = pageHeight;
+        renderWidth = pageWidth * ratio;
+      }
+
+      const xOffset = (pageWidth - renderWidth) / 2;
+      pdf.addImage(imgData, "PNG", xOffset, 0, renderWidth, renderHeight);
       pdf.save("aswesuma-appeal-letter.pdf");
     } catch (err) {
       console.error("PDF generation failed:", err);
@@ -118,8 +279,8 @@ export default function AppealGenerator() {
         <ShieldCheck className="w-5 h-5 text-[#065F46] shrink-0 mt-0.5" />
         <p>
           {t(
-            "ඔබ මෙහි ඇතුළත් කරන නම හෝ ලිපිනය කිසිදු සර්වරයක හෝ දත්ත ගබඩාවක ගබඩා නොවේ. PDF ලිපිය සම්පූර්ණයෙන්ම ඔබගේ දුරකථනයේ/පරිගණකයේම නිර්මාණය වේ.",
-            "Zero Server Storage: Your name and address are NEVER saved to any server or database. The PDF is generated 100% locally on your device."
+            "ඔබ මෙහි ඇතුළත් කරන නම, ලිපිනය, NIC හෝ දුරකථන අංක කිසිදු සර්වරයක හෝ දත්ත ගබඩාවක ගබඩා නොවේ. PDF ලිපිය සම්පූර්ණයෙන්ම ඔබගේ උපාංගය තුළම නිර්මාණය වේ.",
+            "Zero Server Storage: Your name, address, NIC, and phone number are NEVER saved to any server or database. The PDF is generated 100% locally on your device."
           )}
         </p>
       </div>
@@ -151,6 +312,34 @@ export default function AppealGenerator() {
               placeholder={t("උදා: අංක 45, පන්සල පාර, කැලණිය", "e.g., No. 45, Temple Road, Kelaniya")}
               className="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 focus:outline-none focus:ring-2 focus:ring-[#065F46] text-sm"
             />
+          </div>
+
+          <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+            <div>
+              <label className="block text-sm font-semibold text-[#0F172A] mb-1">
+                {t("ජා.හැ.අංකය (NIC)", "NIC Number")}
+              </label>
+              <input
+                type="text"
+                value={form.nicNumber}
+                onChange={(e) => handleChange("nicNumber", e.target.value)}
+                placeholder="198512345678 / 851234567V"
+                className="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 focus:outline-none focus:ring-2 focus:ring-[#065F46] text-sm"
+              />
+            </div>
+
+            <div>
+              <label className="block text-sm font-semibold text-[#0F172A] mb-1">
+                {t("දුරකථන අංකය", "Phone Number")}
+              </label>
+              <input
+                type="tel"
+                value={form.phoneNumber}
+                onChange={(e) => handleChange("phoneNumber", e.target.value)}
+                placeholder="07X XXXXXXX"
+                className="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 focus:outline-none focus:ring-2 focus:ring-[#065F46] text-sm"
+              />
+            </div>
           </div>
 
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-1 gap-4">
@@ -201,7 +390,7 @@ export default function AppealGenerator() {
 
             <div>
               <label className="block text-sm font-semibold text-[#0F172A] mb-1">
-                {t("ගෘහ අංකය (HH No - විකල්ප)", "HH Number (Optional)")}
+                {t("ගෘහ ඒකක අංකය (HH No)", "HH Number")}
               </label>
               <input
                 type="text"
@@ -268,7 +457,7 @@ export default function AppealGenerator() {
           </button>
         </div>
 
-        {/* Live A4 Letter Preview Column (uses explicit hex colors so html2canvas never fails on oklch) */}
+        {/* Live Responsive Preview Column */}
         <div className="lg:col-span-7 flex flex-col">
           <div className="flex items-center justify-between mb-2">
             <span className="inline-flex items-center gap-1.5 text-xs font-semibold text-slate-600">
@@ -278,106 +467,34 @@ export default function AppealGenerator() {
           </div>
 
           <div className="overflow-x-auto rounded-xl border border-slate-300 bg-slate-100 p-3 sm:p-4">
-            <div
-              ref={letterRef}
-              style={{
-                backgroundColor: "#ffffff",
-                color: "#0f172a",
-                fontFamily: "var(--font-sinhala), 'Noto Sans Sinhala', sans-serif",
-                padding: "32px 36px",
-                minHeight: "620px",
-                width: "100%",
-                maxWidth: "680px",
-                margin: "0 auto",
-                boxShadow: "0 1px 4px rgba(0,0,0,0.08)",
-                lineHeight: "1.75",
-                fontSize: "13.5px",
-              }}
-            >
-              {/* Sender Details */}
-              <div style={{ marginBottom: "20px", textAlign: "left" }}>
-                <div style={{ fontWeight: 600 }}>
-                  {form.fullName.trim() || "................................................."}
-                </div>
-                <div style={{ whiteSpace: "pre-line", color: "#334155" }}>
-                  {form.address.trim() || ".................................................\n................................................."}
-                </div>
-                <div style={{ color: "#334155", marginTop: "4px" }}>
-                  දිනය: {todayFormatted}
-                </div>
-              </div>
-
-              {/* Recipient Details */}
-              <div style={{ marginBottom: "22px" }}>
-                <div>ප්‍රාදේශීය ලේකම්තුමා,</div>
-                <div>
-                  ප්‍රාදේශීය ලේකම් කාර්යාලය,{" "}
-                  <span style={{ fontWeight: 600 }}>
-                    {form.divisionalSec.trim() || "........................"}
-                  </span>
-                  .
-                </div>
-                <div>
-                  <span style={{ fontWeight: 600 }}>{form.district}</span> දිස්ත්‍රික්කය.
-                </div>
-                <div style={{ marginTop: "6px", color: "#334155" }}>
-                  (ග්‍රාම නිලධාරී වසම:{" "}
-                  <span style={{ fontWeight: 600 }}>
-                    {form.gnDivision.trim() || "........................"}
-                  </span>
-                  {form.hhNumber.trim() ? ` | ගෘහ අංකය: ${form.hhNumber.trim()}` : ""})
-                </div>
-              </div>
-
-              {/* Salutation & Subject */}
-              <div style={{ marginBottom: "14px" }}>මහත්මයාණෙනි / මහත්මියණි,</div>
-
-              <div
-                style={{
-                  fontWeight: 700,
-                  textDecoration: "underline",
-                  marginBottom: "16px",
-                  color: "#0f172a",
-                }}
-              >
-                අස්වැසුම සුබසාධන ප්‍රතිලාභ වැඩසටහන සඳහා අභියාචනයක් ඉදිරිපත් කිරීම
-              </div>
-
-              {/* Body */}
-              <p style={{ marginBottom: "14px", textAlign: "justify" }}>
-                {letterBody}
-              </p>
-
-              <p style={{ marginBottom: "16px", textAlign: "justify" }}>
-                එබැවින්, අපගේ ගෘහ ඒකකයේ සැබෑ ආර්ථික හා සමාජීය තත්ත්වය පිළිබඳව නැවත සමාලෝචනයක් සිදු කර, අස්වැසුම සුබසාධන ප්‍රතිලාභ ලබා ගැනීම සඳහා සුදුසු කාණ්ඩයකට අපව ඇතුළත් කර දෙන මෙන් ඉතා කාරුණිකව ඉල්ලා සිටිමි. මේ සඳහා අවශ්‍ය සියලුම සත්‍ය තොරතුරු හා ලියකියවිලි ඉදිරිපත් කිරීමට මම සූදානම්ව සිටිමි.
-              </p>
-
-              <div style={{ marginTop: "28px" }}>
-                <div>ස්තුතියි,</div>
-                <div style={{ marginTop: "4px" }}>මෙයට විශ්වාසී,</div>
-                <div style={{ marginTop: "32px" }}>
-                  ..............................................
-                </div>
-                <div style={{ fontWeight: 600 }}>
-                  {form.fullName.trim() || "(අයදුම්කරුගේ අත්සන හා නම)"}
-                </div>
-              </div>
-
-              {/* Subtle Footer Note on Letter */}
-              <div
-                style={{
-                  marginTop: "36px",
-                  paddingTop: "10px",
-                  borderTop: "1px solid #e2e8f0",
-                  fontSize: "10px",
-                  color: "#64748b",
-                  textAlign: "center",
-                }}
-              >
-                Aswesuma Guide LK (NexiaProLanka) මගින් සකසන ලදී — මුද්‍රණය කර අත්සන් තබා ප්‍රාදේශීය ලේකම් කාර්යාලයට භාර දෙන්න.
-              </div>
-            </div>
+            <FormalLetterContent
+              form={form}
+              todayFormatted={todayFormatted}
+              letterBody={letterBody}
+              isPrintSheet={false}
+            />
           </div>
+        </div>
+      </div>
+
+      {/* Off-screen exact A4 (794px x 1123px at 96 DPI) Print Template for crisp single-page PDF */}
+      <div
+        aria-hidden="true"
+        style={{
+          position: "fixed",
+          left: "-9999px",
+          top: 0,
+          pointerEvents: "none",
+          zIndex: -1,
+        }}
+      >
+        <div ref={printRef}>
+          <FormalLetterContent
+            form={form}
+            todayFormatted={todayFormatted}
+            letterBody={letterBody}
+            isPrintSheet={true}
+          />
         </div>
       </div>
 
