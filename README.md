@@ -1,36 +1,71 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://github.com/vercel/next.js/tree/canary/packages/create-next-app).
+# Aswesuma Guide LK — A NexiaProLanka Initiative
 
-## Getting Started
+A 100% free, mobile-first, bilingual (Sinhala-default & English) public information portal helping Sri Lankan citizens understand the **Aswesuma** welfare benefit program, estimate eligibility, generate formal A4 Sinhala PDF appeal letters, verify required documents, and share district-level updates.
 
-First, run the development server:
+> **Disclaimer:** This is NOT an official government website. Official source: Welfare Benefits Board ([wbb.gov.lk](https://wbb.gov.lk)).
 
-```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
-```
+---
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+## Tech Stack
+- **Framework:** Next.js (App Router)
+- **Styling:** Tailwind CSS
+- **Icons:** Lucide React
+- **PDF Generation:** `jspdf` + `html2canvas` (100% client-side, zero server storage)
+- **Community Q&A:** Firebase Firestore
+- **Fonts:** `Noto Sans Sinhala` & `Inter` via `next/font/google`
 
-You can start editing the page by modifying `app/page.js`. The page auto-updates as you edit the file.
+---
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+## Local Setup
 
-## Learn More
+1. **Install dependencies:**
+   ```bash
+   npm install
+   ```
 
-To learn more about Next.js, take a look at the following resources:
+2. **Configure Firebase Environment Variables:**
+   Copy `.env.local.example` to `.env.local` and fill in your Firebase project credentials:
+   ```bash
+   cp .env.local.example .env.local
+   ```
+   Required variables in `.env.local`:
+   ```env
+   NEXT_PUBLIC_FIREBASE_API_KEY=your_api_key
+   NEXT_PUBLIC_FIREBASE_AUTH_DOMAIN=your_project.firebaseapp.com
+   NEXT_PUBLIC_FIREBASE_PROJECT_ID=your_project_id
+   NEXT_PUBLIC_FIREBASE_STORAGE_BUCKET=your_project.appspot.com
+   NEXT_PUBLIC_FIREBASE_MESSAGING_SENDER_ID=your_sender_id
+   NEXT_PUBLIC_FIREBASE_APP_ID=your_app_id
+   NEXT_PUBLIC_SITE_URL=https://your-domain.vercel.app
+   ```
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+3. **Firestore Security Rules (Recommended):**
+   Create a `comments` collection in Firestore. Example basic rules:
+   ```
+   rules_version = '2';
+   service cloud.firestore {
+     match /databases/{database}/documents {
+       match /comments/{commentId} {
+         allow read: if true;
+         allow create: if request.resource.data.message is string
+                       && request.resource.data.message.size() <= 400
+                       && request.resource.data.district is string;
+         allow update: if request.resource.data.diff(resource.data).affectedKeys().hasOnly(['helpfulCount']);
+       }
+     }
+   }
+   ```
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+4. **Run the development server:**
+   ```bash
+   npm run dev
+   ```
 
-## Deploy on Vercel
+---
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+## Deploying to Vercel
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+1. Push this repository to GitHub/GitLab/Bitbucket.
+2. Import the project in [Vercel](https://vercel.com).
+3. Under **Project Settings → Environment Variables**, add all `NEXT_PUBLIC_FIREBASE_*` variables and `NEXT_PUBLIC_SITE_URL`.
+4. Click **Deploy**.
