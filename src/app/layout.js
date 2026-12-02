@@ -1,4 +1,5 @@
 import { Noto_Sans_Sinhala, Inter } from "next/font/google";
+import Script from "next/script";
 import "./globals.css";
 import { LanguageProvider } from "@/lib/LanguageContext";
 
@@ -69,6 +70,12 @@ export default function RootLayout({ children }) {
     >
       <body className="min-h-screen flex flex-col bg-[#F8FAFC] text-[#0F172A] antialiased selection:bg-emerald-200 selection:text-emerald-950">
         <LanguageProvider>{children}</LanguageProvider>
+        <Script id="monetag-vignette" strategy="afterInteractive">
+          {`(function(s){s.dataset.zone='12404924',s.src='https://n6wxm.com/vignette.min.js'})([document.documentElement, document.body].filter(Boolean).pop().appendChild(document.createElement('script')))`}
+        </Script>
+        <Script id="monetag-ipp" strategy="afterInteractive">
+          {`(function(s){s.dataset.zone='12404937',s.src='https://nap5k.com/tag.min.js'})([document.documentElement, document.body].filter(Boolean).pop().appendChild(document.createElement('script')))`}
+        </Script>
       </body>
     </html>
   );

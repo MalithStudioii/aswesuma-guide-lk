@@ -1,6 +1,5 @@
 import Navbar from "@/components/Navbar";
 import HeroSection from "@/components/HeroSection";
-import AdSlot from "@/components/AdSlot";
 import EligibilityChecker from "@/components/EligibilityChecker";
 import AppealGenerator from "@/components/AppealGenerator";
 import StatusGuide from "@/components/StatusGuide";
@@ -17,13 +16,9 @@ export default function HomePage() {
       <main className="flex-1 w-full max-w-5xl mx-auto px-3.5 sm:px-6 py-6 space-y-8">
         <HeroSection />
 
-        <AdSlot id="monetag-top-banner" variant="banner" />
-
         <EligibilityChecker />
 
         <AppealGenerator />
-
-        <AdSlot id="monetag-in-feed" variant="in-feed" />
 
         <StatusGuide />
 
